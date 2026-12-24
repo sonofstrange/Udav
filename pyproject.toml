@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "udav-slavic"
-version = "0.8.2"
+version = "0.8.2.dev2"
 description = "Slavic Python source codec and token-level translator"
 readme = "README.md"
 requires-python = ">=3.12"

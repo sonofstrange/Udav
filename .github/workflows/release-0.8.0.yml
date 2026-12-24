@@ -1,0 +1,27 @@
+name: Выпустить УдавЪ 0.8.0
+on:
+  push:
+    paths:
+      - '.github/workflows/release-0.8.0.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверить установщик
+        run: sha256sum -c release/udav-0.8.0.sha256
+      - name: Опубликовать релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.8.0 >/dev/null 2>&1; then
+            echo "Релиз уже существует; оставляем его без изменений"
+          else
+            gh release create v0.8.0 release/udav_slavic-0.8.0-py3-none-any.whl \
+              --target 2f245a16db587152cbd0cfe9c27a146be2f69f63 \
+              --title "УдавЪ 0.8.0" \
+              --notes "УдавЪ 0.8.0: славянские обороты, синонимы типов и установщик для Python 3.12+."
+          fi

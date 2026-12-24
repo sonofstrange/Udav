@@ -8,6 +8,11 @@
 - [Обороты и запуск](oboroty.md)
 - [Соответствия с Python](sootvetstviya.md)
 - [О пределах и устройстве](predely.md)
+- [Собрания и значения](kollekcii.md)
+- [Деяния и доводы](funkcii.md)
+- [Модули и библиотеки](moduli.md)
+- [Вести о бедах](bedy.md)
+- [Состояние и план документации](plan.md)
 - [Примеры программ](../examples/)
 
 Официальные [учебник Python 3.13](https://docs.python.org/3.13/tutorial/),

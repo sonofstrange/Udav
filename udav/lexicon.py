@@ -111,6 +111,17 @@ for original, spelling in STDLIB_TO_UDAV.items():
         raise ValueError(f"Conflicting standard-library spelling of {original!r}")
     PYTHON_TO_UDAV[original] = spelling
 
+# Updated canonical spellings keep the old generated forms as synonyms.
+from .revised_lexicon import REVISED_NAMES
+LEGACY_REVISED = {}
+for original, spelling in REVISED_NAMES.items():
+    if original not in PYTHON_TO_UDAV:
+        raise ValueError(f"Unknown revised name {original!r}")
+    previous = PYTHON_TO_UDAV[original]
+    if previous != spelling:
+        LEGACY_REVISED[previous] = original
+        PYTHON_TO_UDAV[original] = spelling
+
 UDAV_TO_PYTHON = {value: key for key, value in PYTHON_TO_UDAV.items()}
 if len(UDAV_TO_PYTHON) != len(PYTHON_TO_UDAV):
     raise ValueError("Duplicate Udav spelling")
@@ -137,4 +148,7 @@ AI_ALIASES = {
 for alias, original in AI_ALIASES.items():
     if alias in UDAV_TO_PYTHON and UDAV_TO_PYTHON[alias] != original:
         raise ValueError(f"Conflicting AI alias {alias!r}")
-ALL_UDAV_TO_PYTHON = UDAV_TO_PYTHON | ALTERNATE_TO_PYTHON | STDLIB_ALIASES | TYPE_ALIASES | AI_ALIASES
+for alias, original in LEGACY_REVISED.items():
+    if alias in UDAV_TO_PYTHON and UDAV_TO_PYTHON[alias] != original:
+        raise ValueError(f"Revised spelling conflicts with an old alias {alias!r}")
+ALL_UDAV_TO_PYTHON = UDAV_TO_PYTHON | ALTERNATE_TO_PYTHON | STDLIB_ALIASES | TYPE_ALIASES | AI_ALIASES | LEGACY_REVISED

@@ -1,0 +1,8 @@
+include udav_codec.pth
+include README.md
+include LICENSE
+recursive-include examples *.py *.rus
+recursive-include tests *.py
+recursive-include tools *.py *.txt *.json *.tsv
+
+recursive-include docs *.md

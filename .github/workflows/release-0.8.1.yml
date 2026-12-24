@@ -1,0 +1,26 @@
+name: Выпустить УдавЪ 0.8.1
+on:
+  push:
+    paths:
+      - '.github/workflows/release-0.8.1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверить установщик
+        run: sha256sum -c release/udav-0.8.1.sha256
+      - name: Опубликовать релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.8.1 >/dev/null 2>&1; then
+            echo "Релиз уже существует; оставляем его без изменений"
+          else
+            gh release create v0.8.1 release/udav_slavic-0.8.1-py3-none-any.whl \
+              --target "$GITHUB_SHA" --title "УдавЪ 0.8.1" \
+              --notes "Добавлены славянские синонимы для запроса к OpenAI. Пакет openai устанавливается отдельно."
+          fi

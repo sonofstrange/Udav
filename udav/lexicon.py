@@ -124,4 +124,17 @@ TYPE_ALIASES = {"дружина": "list", "летопись": "dict", "слов�
 for alias, original in TYPE_ALIASES.items():
     if alias in UDAV_TO_PYTHON and UDAV_TO_PYTHON[alias] != original:
         raise ValueError(f"Conflicting type alias {alias!r}")
-ALL_UDAV_TO_PYTHON = UDAV_TO_PYTHON | ALTERNATE_TO_PYTHON | STDLIB_ALIASES | TYPE_ALIASES
+AI_ALIASES = {
+    "ведун": "openai",
+    "Ведун": "OpenAI",
+    "ключ_ведуна": "api_key",
+    "ответы_ведуна": "responses",
+    "воззвать": "create",
+    "лик_разума": "model",
+    "вопрос": "input",
+    "текст_ответа": "output_text",
+}
+for alias, original in AI_ALIASES.items():
+    if alias in UDAV_TO_PYTHON and UDAV_TO_PYTHON[alias] != original:
+        raise ValueError(f"Conflicting AI alias {alias!r}")
+ALL_UDAV_TO_PYTHON = UDAV_TO_PYTHON | ALTERNATE_TO_PYTHON | STDLIB_ALIASES | TYPE_ALIASES | AI_ALIASES
